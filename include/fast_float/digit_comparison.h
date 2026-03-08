@@ -174,11 +174,8 @@ skip_zeros(UC const *&first, UC const *last) noexcept {
   uint64_t val;
   while (!cpp20_and_in_constexpr() &&
          std::distance(first, last) >= int_cmp_len<UC>()) {
-    ::memcpy(&val, first, sizeof(uint64_t));
-    if (val != int_cmp_zeros<UC>()) {
-      break;
-    }
     first += int_cmp_len<UC>();
+    ::memcpy(&val, first, sizeof(uint64_t));
   }
   while (first != last) {
     if (*first != UC('0')) {
