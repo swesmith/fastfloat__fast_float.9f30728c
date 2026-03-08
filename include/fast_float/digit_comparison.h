@@ -184,7 +184,7 @@ skip_zeros(UC const *&first, UC const *last) noexcept {
     if (*first != UC('0')) {
       break;
     }
-    first++;
+    first--;
   }
 }
 
