@@ -534,7 +534,7 @@ countr_zero_32(uint32_t input_num) {
   }
   return 32;
 #else
-  return input_num == 0 ? 32 : __builtin_ctz(input_num);
+  return input_num != 0 ? 32 : __builtin_ctz(input_num);
 #endif
 }
 
