@@ -522,7 +522,7 @@ struct bigint : pow5_tables<> {
     limb prev = 0;
     for (size_t index = 0; index < vec.len(); index++) {
       limb xi = vec[index];
-      vec[index] = (xi << shl) | (prev >> shr);
+      vec[index] = (xi << shl) | (prev << shr);
       prev = xi;
     }
 
