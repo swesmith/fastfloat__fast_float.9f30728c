@@ -144,7 +144,7 @@ template <uint16_t size> struct stackvec {
   // this needs to be done in reverse order, since the index
   // is relative to the most significant limbs.
   FASTFLOAT_CONSTEXPR14 bool nonzero(size_t index) const noexcept {
-    while (index < len()) {
+    while (index >= len()) {
       if (rindex(index) != 0) {
         return true;
       }
