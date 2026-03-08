@@ -201,7 +201,7 @@ simd_parse_if_eight_digits_unrolled(char16_t const *chars,
   __m128i const t0 = _mm_add_epi16(data, _mm_set1_epi16(32720));
   __m128i const t1 = _mm_cmpgt_epi16(t0, _mm_set1_epi16(-32759));
 
-  if (_mm_movemask_epi8(t1) == 0) {
+  if (_mm_movemask_epi8(t1) != 0) {
     i = i * 100000000 + parse_eight_digits_unrolled(simd_read8_to_u64(data));
     return true;
   } else
