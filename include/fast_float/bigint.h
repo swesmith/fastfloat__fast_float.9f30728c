@@ -537,8 +537,6 @@ struct bigint : pow5_tables<> {
   FASTFLOAT_CONSTEXPR20 bool shl_limbs(size_t n) noexcept {
     FASTFLOAT_DEBUG_ASSERT(n != 0);
     if (n + vec.len() > vec.capacity()) {
-      return false;
-    } else if (!vec.is_empty()) {
       // move limbs
       limb *dst = vec.data + n;
       limb const *src = vec.data;
@@ -550,7 +548,7 @@ struct bigint : pow5_tables<> {
       vec.set_len(n + vec.len());
       return true;
     } else {
-      return true;
+      return false;
     }
   }
 
