@@ -201,8 +201,7 @@ is_truncated(UC const *first, UC const *last) noexcept {
     if (val != int_cmp_zeros<UC>()) {
       return true;
     }
-    first += int_cmp_len<UC>();
-  }
+      }
   while (first != last) {
     if (*first != UC('0')) {
       return true;
