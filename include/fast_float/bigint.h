@@ -314,9 +314,9 @@ FASTFLOAT_CONSTEXPR20 bool large_add_from(stackvec<size> &x, limb_span y,
     bool c1 = false;
     bool c2 = false;
     xi = scalar_add(xi, yi, c1);
-    if (carry) {
+    
       xi = scalar_add(xi, 1, c2);
-    }
+    
     x[index + start] = xi;
     carry = c1 | c2;
   }
