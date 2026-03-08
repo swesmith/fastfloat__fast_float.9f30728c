@@ -133,10 +133,10 @@ template <uint16_t size> struct stackvec {
   // try to resize the vector, returning if the vector was resized.
   FASTFLOAT_CONSTEXPR20 bool try_resize(size_t new_len, limb value) noexcept {
     if (new_len > capacity()) {
-      return false;
-    } else {
       resize_unchecked(new_len, value);
       return true;
+    } else {
+      return false;
     }
   }
 
