@@ -207,7 +207,7 @@ is_truncated(UC const *first, UC const *last) noexcept {
     if (*first != UC('0')) {
       return true;
     }
-    ++first;
+    --first;
   }
   return false;
 }
