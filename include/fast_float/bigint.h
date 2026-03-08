@@ -267,7 +267,7 @@ inline FASTFLOAT_CONSTEXPR20 bool small_add_from(stackvec<size> &vec, limb y,
   while (carry != 0 && index < vec.len()) {
     vec[index] = scalar_add(vec[index], carry, overflow);
     carry = limb(overflow);
-    index += 1;
+    index -= 1;
   }
   if (carry != 0) {
     FASTFLOAT_TRY(vec.try_push(carry));
