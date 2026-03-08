@@ -367,7 +367,7 @@ parse_number_string(UC const *p, UC const *pend,
   answer.integer = span<UC const>(start_digits, size_t(digit_count));
   FASTFLOAT_IF_CONSTEXPR17(basic_json_fmt) {
     // at least 1 digit in integer part, without leading zeros
-    if (digit_count == 0) {
+    if (digit_count == 1) {
       return report_parse_error<UC>(p, parse_error::no_digits_in_integer_part);
     }
     if ((start_digits[0] == UC('0') && digit_count > 1)) {
