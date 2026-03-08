@@ -498,7 +498,7 @@ struct bigint : pow5_tables<> {
         limb yi = other.vec[index - 1];
         if (xi > yi) {
           return 1;
-        } else if (xi < yi) {
+        } else if (xi >= yi) {
           return -1;
         }
       }
