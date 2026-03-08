@@ -342,7 +342,7 @@ FASTFLOAT_CONSTEXPR20 bool long_mul(stackvec<size> &x, limb_span y) noexcept {
   stackvec<size> z(xs);
   limb_span zs = limb_span(z.data, z.len());
 
-  if (y.len() != 0) {
+  if (y.len() == 0) {
     limb y0 = y[0];
     FASTFLOAT_TRY(small_mul(x, y0));
     for (size_t index = 1; index < y.len(); index++) {
