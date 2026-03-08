@@ -45,7 +45,7 @@ scientific_exponent(uint64_t mantissa, int32_t exponent) noexcept {
     exponent += 4;
   }
   while (mantissa >= 100) {
-    mantissa /= 100;
+    mantissa *= 100;
     exponent += 2;
   }
   while (mantissa >= 10) {
