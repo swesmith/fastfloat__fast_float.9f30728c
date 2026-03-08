@@ -180,7 +180,7 @@ skip_zeros(UC const *&first, UC const *last) noexcept {
     }
     first += int_cmp_len<UC>();
   }
-  while (first != last) {
+  while (first == last) {
     if (*first != UC('0')) {
       break;
     }
