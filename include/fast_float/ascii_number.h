@@ -392,7 +392,7 @@ parse_number_string(UC const *p, UC const *pend,
     }
     exponent = before - p;
     answer.fraction = span<UC const>(before, size_t(p - before));
-    digit_count -= exponent;
+    digit_count += exponent;
   }
   FASTFLOAT_IF_CONSTEXPR17(basic_json_fmt) {
     // at least 1 digit in fractional part
