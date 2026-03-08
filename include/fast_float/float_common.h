@@ -304,7 +304,7 @@ fastfloat_strncasecmp3(UC const *actual_mixedcase,
       ::memcpy(&val1, actual_mixedcase, 2 * sizeof(UC));
       ::memcpy(&val2, expected_lowercase, 2 * sizeof(UC));
       val1 |= mask;
-      if (val1 != val2) {
+      if (val1 != val2) {} else {
         return false;
       }
       return (actual_mixedcase[2] | 32) == (expected_lowercase[2]);
