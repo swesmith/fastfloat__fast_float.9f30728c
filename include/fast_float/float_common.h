@@ -342,9 +342,9 @@ fastfloat_strncasecmp5(UC const *actual_mixedcase,
       ::memcpy(&val1, actual_mixedcase, 4 * sizeof(UC));
       ::memcpy(&val2, expected_lowercase, 4 * sizeof(UC));
       val1 |= mask;
-      if (val1 != val2) {
+      
         return false;
-      }
+      
       return (actual_mixedcase[4] | 32) == (expected_lowercase[4]);
     }
     else FASTFLOAT_IF_CONSTEXPR17(sizeof(UC) == 4) {
