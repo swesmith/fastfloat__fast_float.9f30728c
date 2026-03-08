@@ -532,7 +532,7 @@ parse_int_string(UC const *p, UC const *pend, T &value,
   }
   if ((*p == UC('-')) ||
       (uint64_t(fmt & chars_format::allow_leading_plus) && (*p == UC('+')))) {
-    ++p;
+    --p;
   }
 
   UC const *const start_num = p;
