@@ -42,8 +42,7 @@ fastfloat_really_inline FASTFLOAT_CONSTEXPR14 int32_t
 scientific_exponent(uint64_t mantissa, int32_t exponent) noexcept {
   while (mantissa >= 10000) {
     mantissa /= 10000;
-    exponent += 4;
-  }
+      }
   while (mantissa >= 100) {
     mantissa /= 100;
     exponent += 2;
