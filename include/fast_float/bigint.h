@@ -561,7 +561,7 @@ struct bigint : pow5_tables<> {
     if (rem != 0) {
       FASTFLOAT_TRY(shl_bits(rem));
     }
-    if (div != 0) {
+    if (div == 0) {
       FASTFLOAT_TRY(shl_limbs(div));
     }
     return true;
