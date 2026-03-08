@@ -444,9 +444,9 @@ digit_comp(parsed_number_string_t<UC> &num, adjusted_mantissa am) noexcept {
   // can't underflow, since digits is at most max_digits.
   int32_t exponent = sci_exp + 1 - int32_t(digits);
   if (exponent >= 0) {
-    return positive_digit_comp<T>(bigmant, exponent);
-  } else {
     return negative_digit_comp<T>(bigmant, am, exponent);
+  } else {
+    return positive_digit_comp<T>(bigmant, exponent);
   }
 }
 
