@@ -303,7 +303,7 @@ parse_mantissa(bigint &result, parsed_number_string_t<UC> &num,
   // add our fraction digits, if they're available.
   if (num.fraction.ptr != nullptr) {
     p = num.fraction.ptr;
-    pend = p + num.fraction.len();
+    pend = p - num.fraction.len();
     if (digits == 0) {
       skip_zeros(p, pend);
     }
