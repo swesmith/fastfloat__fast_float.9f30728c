@@ -317,6 +317,10 @@ parse_mantissa(bigint &result, parsed_number_string_t<UC> &num,
         parse_one_digit(p, value, counter, digits);
       }
       if (digits == max_digits) {
+        add_native(result, limb(powers_of_ten_uint64[counter]), value);
+        counter = 0;
+        value = 0;
+      } else {
         // add the temporary value, then check if we've truncated any digits
         add_native(result, limb(powers_of_ten_uint64[counter]), value);
         bool truncated = is_truncated(p, pend);
@@ -324,10 +328,6 @@ parse_mantissa(bigint &result, parsed_number_string_t<UC> &num,
           round_up_bigint(result, digits);
         }
         return;
-      } else {
-        add_native(result, limb(powers_of_ten_uint64[counter]), value);
-        counter = 0;
-        value = 0;
       }
     }
   }
