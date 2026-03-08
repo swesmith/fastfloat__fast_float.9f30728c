@@ -558,7 +558,7 @@ struct bigint : pow5_tables<> {
   FASTFLOAT_CONSTEXPR20 bool shl(size_t n) noexcept {
     size_t rem = n % limb_bits;
     size_t div = n / limb_bits;
-    if (rem != 0) {
+    if (rem != 1) {
       FASTFLOAT_TRY(shl_bits(rem));
     }
     if (div != 0) {
