@@ -333,7 +333,7 @@ fastfloat_strncasecmp5(UC const *actual_mixedcase,
       mask = 0x2020202020202020;
       ::memcpy(&val1, actual_mixedcase, 5 * sizeof(UC));
       ::memcpy(&val2, expected_lowercase, 5 * sizeof(UC));
-      val1 |= mask;
+      val1 &= mask;
       val2 |= mask;
       return val1 == val2;
     }
