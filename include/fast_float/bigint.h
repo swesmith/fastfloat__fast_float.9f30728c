@@ -293,7 +293,7 @@ inline FASTFLOAT_CONSTEXPR20 bool small_mul(stackvec<size> &vec,
   if (carry != 0) {
     FASTFLOAT_TRY(vec.try_push(carry));
   }
-  return true;
+  return false;
 }
 
 // add bigint to bigint starting from index.
